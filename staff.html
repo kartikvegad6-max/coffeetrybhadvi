@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Operations Portal — Ember &amp; Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="staff-body">
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Back to Ember and Bloom storefront">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 15H24V22C24 26.1421 20.6421 29.5 16.5 29.5C12.3579 29.5 9 26.1421 9 22V15Z"
+              stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M24 17H26.5C28.433 17 30 18.567 30 20.5C30 22.433 28.433 24 26.5 24H24" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+            <path d="M13 10.5C13 8.5 14.5 7.5 14.5 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M18.5 10.5C18.5 8.5 20 7.5 20 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M7 32H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Ember &amp; Bloom</strong>
+          <span>Staff Operations Portal</span>
+        </span>
+      </a>
+
+      <div class="role-tabs" id="role-tabs" role="tablist" aria-label="Staff Role Switcher">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-role="chef">Chef /
+          Kitchen</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-role="billing">Billing
+          Counter</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-role="admin">Admin</button>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill mono" id="active-role-pill">Role: Chef</span>
+        <button type="button" class="btn-ghost" id="lock-portal-btn">PIN Lock</button>
+        <button type="button" class="btn-ghost" id="staff-logout-btn">Logout</button>
+        <a href="index.html" class="btn btn-secondary">← Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container staff-main">
+    <!-- Optional PIN Gate Overlay -->
+    <section class="pin-gate card-surface no-print" id="pin-gate" hidden>
+      <div class="pin-gate-inner">
+        <p class="section-kicker mono">STAFF ACCESS CONTROL</p>
+        <h2>Sign in to a staff station</h2>
+        <p class="section-sub">
+          Enter your station PIN or pick a quick-access demo station below.
+        </p>
+
+        <form id="pin-form" class="pin-form">
+          <input type="password" id="pin-input" maxlength="6" placeholder="Enter PIN (1111, 2222, or 3333)" required />
+          <button type="submit" class="btn btn-primary">Unlock Station</button>
+        </form>
+        <p class="field-error" id="pin-error"></p>
+
+        <div class="demo-pins">
+          <button type="button" class="btn btn-secondary" data-quick-role="chef">Chef / Kitchen (PIN 2222)</button>
+          <button type="button" class="btn btn-secondary" data-quick-role="billing">Billing Counter (PIN 3333)</button>
+          <button type="button" class="btn btn-secondary" data-quick-role="admin">Admin (PIN 1111)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         1. CHEF / KITCHEN DISPLAY SYSTEM (KDS)
+         ================================================================ -->
+    <section class="staff-panel" id="panel-chef">
+      <div class="panel-header no-print">
+        <div>
+          <p class="section-kicker mono">KITCHEN DISPLAY SYSTEM</p>
+          <h1>Chef Order Queue</h1>
+        </div>
+        <div class="panel-toolbar">
+          <label class="toggle-label">
+            <input type="checkbox" id="kds-sound-toggle" checked />
+            <span>New Order Chime</span>
+          </label>
+          <div class="kds-filters" id="kds-filters">
+            <button type="button" class="tab-btn active" data-kds-filter="active">Active Queue</button>
+            <button type="button" class="tab-btn" data-kds-filter="queued">Queued</button>
+            <button type="button" class="tab-btn" data-kds-filter="preparing">Preparing</button>
+            <button type="button" class="tab-btn" data-kds-filter="ready">Ready</button>
+            <button type="button" class="tab-btn" data-kds-filter="all">All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip no-print" id="kds-kpis"></div>
+
+      <div class="kds-grid" id="kds-grid">
+        <!-- Populated dynamically by staff.js -->
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. BILLING COUNTER USER (POS & PRINTABLE BILLS)
+         ================================================================ -->
+    <section class="staff-panel" id="panel-billing" hidden>
+      <div class="panel-header no-print">
+        <div>
+          <p class="section-kicker mono">COUNTER POINT OF SALE</p>
+          <h1>Billing Counter &amp; QR Receipts</h1>
+        </div>
+        <form class="qr-lookup-form" id="qr-lookup-form">
+          <input type="text" id="qr-lookup-input" placeholder="Scan / paste QR payload or Order ID (e.g. EB-4102)" />
+          <button type="submit" class="btn btn-primary">Lookup Order</button>
+        </form>
+      </div>
+
+      <div class="billing-grid">
+        <!-- Left: Order list + Walk-in Quick Order -->
+        <div class="billing-left no-print">
+          <div class="card-surface">
+            <div class="card-head-row">
+              <h2>Orders &amp; Bills</h2>
+              <div class="mini-tabs" id="billing-filter-tabs">
+                <button type="button" class="tab-btn active" data-bill-filter="unpaid">Unpaid</button>
+                <button type="button" class="tab-btn" data-bill-filter="paid">Paid</button>
+                <button type="button" class="tab-btn" data-bill-filter="all">All</button>
+              </div>
+            </div>
+            <ul class="billing-order-list" id="billing-order-list"></ul>
+          </div>
+
+          <div class="card-surface walkin-card">
+            <div class="card-head-row">
+              <h3>Walk-In Counter Order</h3>
+              <span class="mono tag-soft">Sends to Chef</span>
+            </div>
+            <form id="walkin-form" class="walkin-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="walkin-name">Guest Name</label>
+                  <input type="text" id="walkin-name" placeholder="Guest" />
+                </div>
+                <div class="field">
+                  <label for="walkin-type">Table / Pickup</label>
+                  <select id="walkin-type">
+                    <option value="Counter Pickup">Counter Pickup</option>
+                    <option value="Table 1">Table 1</option>
+                    <option value="Table 2">Table 2</option>
+                    <option value="Table 3">Table 3</option>
+                    <option value="Table 4">Table 4</option>
+                    <option value="Table 5">Table 5</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="walkin-phone">Guest Phone (for Ready Call / SMS)</label>
+                <div class="phone-input-group">
+                  <select id="walkin-country-code" aria-label="Walk-in country calling code"></select>
+                  <input type="tel" id="walkin-phone" placeholder="98201 45510" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="walkin-item">Select Item</label>
+                  <select id="walkin-item"></select>
+                </div>
+                <div class="field">
+                  <label for="walkin-qty">Qty</label>
+                  <input type="number" id="walkin-qty" min="1" max="20" value="1" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-full">Create Counter Order &amp; Generate QR</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Official Printable Bill -->
+        <div class="billing-right">
+          <div class="card-surface bill-panel" id="bill-panel">
+            <!-- Populated by staff.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. ADMIN PORTAL (MENU CRUD, TABLE QRs, ORDER LEDGER)
+         ================================================================ -->
+    <section class="staff-panel" id="panel-admin" hidden>
+      <div class="panel-header no-print">
+        <div>
+          <p class="section-kicker mono">ROASTERY MANAGEMENT</p>
+          <h1>Admin Console</h1>
+        </div>
+        <div class="mini-tabs" id="admin-subtabs">
+          <button type="button" class="tab-btn active" data-admin-tab="menu">Menu &amp; Stock</button>
+          <button type="button" class="tab-btn" data-admin-tab="table-qrs">Table QR Codes</button>
+          <button type="button" class="tab-btn" data-admin-tab="ledger">Orders Ledger</button>
+          <button type="button" class="tab-btn" data-admin-tab="messages">Messages &amp; Calls</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip no-print" id="admin-kpis"></div>
+
+      <!-- Admin Tab 1: Menu Management -->
+      <div class="admin-view" id="admin-view-menu">
+        <div class="admin-menu-layout">
+          <form class="card-surface admin-item-form" id="admin-item-form">
+            <h3 id="admin-form-title">Add Menu Item</h3>
+            <input type="hidden" id="admin-item-id" />
+            <div class="field">
+              <label for="admin-item-name">Item Name</label>
+              <input type="text" id="admin-item-name" placeholder="Honey Cinnamon Cortado" required />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="admin-item-category">Category</label>
+                <select id="admin-item-category">
+                  <option value="espresso">Espresso Bar</option>
+                  <option value="filter">Pour Over &amp; Cold</option>
+                  <option value="bakery">Bakehouse</option>
+                  <option value="beans">Whole Beans</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admin-item-price">Price ($)</label>
+                <input type="number" id="admin-item-price" step="0.05" min="0.5" placeholder="5.50" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="admin-item-notes">Origin / Tasting Notes</label>
+              <input type="text" id="admin-item-notes" placeholder="Raw Honey · Ceylon Cinnamon" required />
+            </div>
+            <div class="field">
+              <label for="admin-item-desc">Description</label>
+              <input type="text" id="admin-item-desc" placeholder="Short description for guests" required />
+            </div>
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="admin-item-oat" checked /> Oat Friendly</label>
+              <label><input type="checkbox" id="admin-item-custom" checked /> Customizable Size/Milk</label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Menu Item</button>
+              <button type="button" class="btn btn-secondary" id="admin-reset-form-btn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="card-surface table-wrap">
+            <h3>Live Menu Catalog</h3>
+            <table class="data-table" id="admin-menu-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Table QR Generator -->
+      <div class="admin-view" id="admin-view-table-qrs" hidden>
+        <div class="card-head-row no-print" style="margin-bottom: 1rem;">
+          <div>
+            <h2>Printable Table QR Codes</h2>
+            <p class="section-sub">Place these QR tents on café tables so guests scan directly into that table’s order
+              flow.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="print-table-qrs-btn">Print All Table QRs</button>
+        </div>
+        <div class="table-qr-grid" id="table-qr-grid"></div>
+      </div>
+
+      <!-- Admin Tab 3: All Orders Ledger -->
+      <div class="admin-view" id="admin-view-ledger" hidden>
+        <div class="card-surface table-wrap">
+          <div class="card-head-row">
+            <h3>All Orders &amp; Billing History</h3>
+            <button type="button" class="btn btn-secondary" id="export-orders-btn">Export JSON</button>
+          </div>
+          <table class="data-table" id="admin-orders-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Guest</th>
+                <th>Table / Mode</th>
+                <th>Kitchen</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 4: Customer Messages & Order Calls Log -->
+      <div class="admin-view" id="admin-view-messages" hidden>
+        <div class="card-surface table-wrap">
+          <div class="card-head-row">
+            <div>
+              <h3>Customer SMS &amp; Call Dispatch Log</h3>
+              <p class="section-sub">Tracks booking SMS confirmations and automated order-ready calls with international codes.</p>
+            </div>
+          </div>
+          <table class="data-table" id="admin-messages-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Channel</th>
+                <th>Guest</th>
+                <th>Phone</th>
+                <th>Ref #</th>
+                <th>Message</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container no-print" id="toast-container" aria-live="polite"></div>
+
+  <script src="qr.js"></script>
+  <script src="store.js"></script>
+  <script src="staff.js"></script>
+</body>
+
+</html>

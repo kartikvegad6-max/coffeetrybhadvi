@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Ember &amp; Bloom Coffee Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="login-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ember and Bloom Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 15H24V22C24 26.1421 20.6421 29.5 16.5 29.5C12.3579 29.5 9 26.1421 9 22V15Z"
+              stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M24 17H26.5C28.433 17 30 18.567 30 20.5C30 22.433 28.433 24 26.5 24H24" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+            <path d="M13 10.5C13 8.5 14.5 7.5 14.5 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M18.5 10.5C18.5 8.5 20 7.5 20 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M7 32H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Ember &amp; Bloom</strong>
+          <span>Account &amp; Staff Access</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">← Back to Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container login-main">
+    <section class="login-shell">
+      <!-- Left Editorial Showcase -->
+      <aside class="login-showcase">
+        <div class="login-showcase-media">
+          <img src="assets/pour-over.jpg" alt="Barista pouring hot water over V60 coffee" />
+        </div>
+        <div class="login-showcase-copy">
+          <p class="section-kicker mono">ROLE-BASED PORTAL</p>
+          <h1>One roastery, tailored for every station.</h1>
+          <p>
+            Sign in to order and track QR pickup alerts, run the kitchen display as a Chef, settle bills at the counter,
+            or manage inventory as Admin.
+          </p>
+          <ul class="role-directory">
+            <li><strong class="mono">CUSTOMER</strong><span>Order ahead, book tables with SMS, &amp; track pickup
+                calls</span></li>
+            <li><strong class="mono">CHEF</strong><span>Live kitchen tickets, preparation queue, &amp; guest call
+                alerts</span></li>
+            <li><strong class="mono">BILLING</strong><span>QR order lookup, counter payment, &amp; printable
+                invoices</span></li>
+            <li><strong class="mono">ADMIN</strong><span>Menu CRUD, stock toggles, table QRs, &amp; message logs</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Auth Card -->
+      <div class="card-surface login-card">
+        <div class="auth-mode-tabs" id="auth-mode-tabs" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-mode="signin">Sign
+            In</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="register">New Customer Sign
+            Up</button>
+        </div>
+
+        <!-- Sign In Panel -->
+        <div id="signin-panel">
+          <div class="login-role-grid" id="login-role-grid" role="radiogroup" aria-label="Select user role">
+            <button type="button" class="role-card active" data-role="customer">
+              <strong class="mono">CUSTOMER</strong>
+              <span>Order &amp; Bookings</span>
+            </button>
+            <button type="button" class="role-card" data-role="chef">
+              <strong class="mono">CHEF</strong>
+              <span>Kitchen Display</span>
+            </button>
+            <button type="button" class="role-card" data-role="billing">
+              <strong class="mono">BILLING</strong>
+              <span>Counter &amp; Bills</span>
+            </button>
+            <button type="button" class="role-card" data-role="admin">
+              <strong class="mono">ADMIN</strong>
+              <span>Full Console</span>
+            </button>
+          </div>
+
+          <form id="login-form" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="login-identifier">Email or Username</label>
+              <input id="login-identifier" type="text" autocomplete="off" value="" required />
+            </div>
+
+            <div class="field">
+              <label for="login-secret" id="login-secret-label">Password</label>
+              <div class="password-wrap">
+                <input id="login-secret" type="password" autocomplete="new-password" value="" required />
+                <button type="button" class="btn-ghost toggle-pw-btn" id="toggle-secret-btn">Show</button>
+              </div>
+            </div>
+
+            <p class="field-error" id="login-error"></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Sign In as Customer</button>
+          </form>
+        </div>
+
+        <!-- Customer Sign Up Panel -->
+        <div id="register-panel" hidden>
+          <form id="register-form" novalidate>
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" placeholder="Maya Lin" required />
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" type="email" placeholder="maya@example.com" required />
+            </div>
+            <div class="field">
+              <label for="reg-phone">Mobile Number (for Order Calls &amp; SMS)</label>
+              <div class="phone-input-group">
+                <select id="reg-country-code" aria-label="Country calling code"></select>
+                <input id="reg-phone" type="tel" placeholder="98201 45510" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-password">Create Password (4+ chars)</label>
+              <input id="reg-password" type="password" placeholder="Create password" required />
+            </div>
+            <p class="field-error" id="register-error"></p>
+            <button type="submit" class="btn btn-primary btn-full">Create Customer Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="store.js"></script>
+  <script src="login.js"></script>
+</body>
+
+</html>

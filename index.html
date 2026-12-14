@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember &amp; Bloom — Specialty Coffee Roastery &amp; Bakehouse</title>
+  <meta name="description"
+    content="Small-batch specialty coffee, single-origin pour-overs, and stone-milled morning pastries roasted fresh daily at Ember &amp; Bloom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Skip to content link for accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ember and Bloom Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 15H24V22C24 26.1421 20.6421 29.5 16.5 29.5C12.3579 29.5 9 26.1421 9 22V15Z"
+              stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M24 17H26.5C28.433 17 30 18.567 30 20.5C30 22.433 28.433 24 26.5 24H24" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+            <path d="M13 10.5C13 8.5 14.5 7.5 14.5 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M18.5 10.5C18.5 8.5 20 7.5 20 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M7 32H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Ember &amp; Bloom</strong>
+          <span>Roastery &amp; Bakehouse</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#menu">Menu</a>
+        <a href="#brew-finder">Brew Finder</a>
+        <a href="#story">Our Story</a>
+        <a href="#reserve">Reserve</a>
+        <a href="staff.html" class="nav-staff-link">Staff Portal</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" id="shop-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="shop-status-text">Open until 8 PM</span>
+        </div>
+
+        <a href="login.html" class="nav-staff-link header-login-link" id="header-auth-link">Sign In</a>
+
+        <button class="cart-button" id="cart-toggle-btn" type="button" aria-label="Open order bag" aria-expanded="false"
+          aria-controls="cart-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7H18L19 20H5L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M9 7V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V7" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Order</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#menu">Menu</a>
+      <a href="#brew-finder">Brew Finder</a>
+      <a href="#story">Our Story</a>
+      <a href="#reserve">Reserve a Table</a>
+      <a href="#visit">Hours &amp; Location</a>
+      <a href="login.html" id="mobile-auth-link">Sign In / Switch Account</a>
+      <a href="staff.html">Staff Portal (Admin / Chef / Billing)</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Batch #042 · Roasted Tuesday in Small Lots
+          </p>
+          <h1>Slow-roasted mornings, <em>poured with intention.</em></h1>
+          <p class="hero-lead">
+            Single-origin beans roasted in-house on cast-iron drums, paired with silky oat microfoam and warm cardamom
+            buns pulled from the oven at dawn.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <a href="#reserve" class="btn btn-secondary">Reserve a Table</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Cupping Score</dt>
+              <dd class="mono">92.4 pts</dd>
+            </div>
+            <div>
+              <dt>Direct Farms</dt>
+              <dd class="mono">3 Origins</dd>
+            </div>
+            <div>
+              <dt>First Bake</dt>
+              <dd class="mono">06:30 AM</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-frame">
+            <img src="assets/hero-coffee.jpg"
+              alt="Speckled ceramic cup with rosetta latte art in warm morning sunlight" />
+            <figcaption class="tasting-card">
+              <span class="tasting-label mono">ON ESPRESSO TODAY</span>
+              <strong>Ethiopia Guji · Natural</strong>
+              <span class="tasting-notes">Bergamot · White Peach · Cacao Nib</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft Ticker -->
+    <div class="craft-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>ETHIOPIA YIRGACHEFFE</span>
+        <span>·</span>
+        <span>COLOMBIA HUILA PINK BOURBON</span>
+        <span>·</span>
+        <span>CARDAMOM MORNING BUNS</span>
+        <span>·</span>
+        <span>V60 HAND POUR-OVER</span>
+        <span>·</span>
+        <span>SMALL-LOT CAST IRON ROAST</span>
+        <span>·</span>
+        <span>ETHIOPIA YIRGACHEFFE</span>
+        <span>·</span>
+        <span>COLOMBIA HUILA PINK BOURBON</span>
+        <span>·</span>
+        <span>CARDAMOM MORNING BUNS</span>
+        <span>·</span>
+        <span>V60 HAND POUR-OVER</span>
+        <span>·</span>
+        <span>SMALL-LOT CAST IRON ROAST</span>
+      </div>
+    </div>
+
+    <!-- Interactive Menu Section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker mono">DAILY SELECTION</p>
+            <h2>Crafted to order at the bar</h2>
+          </div>
+          <p class="section-sub">
+            Filter by category, search tasting notes, or customize milk and cup size before adding to your pickup bag.
+          </p>
+        </div>
+
+        <!-- Menu Controls -->
+        <div class="menu-controls">
+          <div class="category-tabs" role="tablist" aria-label="Menu categories" id="category-tabs">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-category="all" type="button">All
+              Items</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-category="espresso" type="button">Espresso
+              Bar</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-category="filter" type="button">Pour Over
+              &amp; Cold</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-category="bakery"
+              type="button">Bakehouse</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-category="beans" type="button">Whole
+              Beans</button>
+          </div>
+
+          <div class="menu-filters">
+            <label class="search-box" aria-label="Search menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="menu-search" placeholder="Search drinks, notes, pastries..." />
+            </label>
+
+            <button class="filter-chip" id="vegan-filter-btn" type="button" aria-pressed="false">
+              Oat / Plant-Based
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Grid -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <div class="empty-state" id="menu-empty" hidden>
+          <p>No menu items match your current filter. Try clearing your search or switching categories.</p>
+          <button class="btn btn-secondary" id="reset-menu-btn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Brew Finder -->
+    <section class="section brew-finder-section" id="brew-finder">
+      <div class="container brew-finder-grid">
+        <div class="finder-controls">
+          <p class="section-kicker mono">INTERACTIVE POUR MATCHER</p>
+          <h2>Not sure what to sip? Let’s match your mood.</h2>
+          <p class="finder-intro">
+            Pick your flavor craving, temperature, and caffeine pace—we’ll pair you with today’s ideal cup from our
+            roastery bar.
+          </p>
+
+          <div class="finder-group">
+            <span class="finder-label mono">01 · FLAVOR PROFILE</span>
+            <div class="pill-group" data-finder-group="flavor">
+              <button type="button" class="choice-pill active" data-value="bright">Bright &amp; Floral</button>
+              <button type="button" class="choice-pill" data-value="chocolate">Chocolate &amp; Nutty</button>
+              <button type="button" class="choice-pill" data-value="spiced">Spiced &amp; Warm</button>
+              <button type="button" class="choice-pill" data-value="creamy">Sweet &amp; Silky</button>
+            </div>
+          </div>
+
+          <div class="finder-group">
+            <span class="finder-label mono">02 · SERVING STYLE</span>
+            <div class="pill-group" data-finder-group="style">
+              <button type="button" class="choice-pill active" data-value="hot">Steaming Hot</button>
+              <button type="button" class="choice-pill" data-value="iced">Over Ice</button>
+              <button type="button" class="choice-pill" data-value="filter">Slow Filter</button>
+            </div>
+          </div>
+
+          <div class="finder-group">
+            <span class="finder-label mono">03 · CAFFEINE PACE</span>
+            <div class="pill-group" data-finder-group="pace">
+              <button type="button" class="choice-pill active" data-value="full">Full Kick</button>
+              <button type="button" class="choice-pill" data-value="gentle">Gentle / Half-Caf</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="finder-result-card" id="matcher-result" aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Story & Craft Section -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-media">
+          <figure class="story-img-main">
+            <img src="assets/pour-over.jpg"
+              alt="Barista pouring hot water from a gooseneck kettle into a glass V60 pour-over" />
+          </figure>
+          <figure class="story-img-inset">
+            <img src="assets/pastries.jpg"
+              alt="Freshly baked almond croissants and cardamom bun beside an espresso cup" />
+          </figure>
+        </div>
+
+        <div class="story-content">
+          <p class="section-kicker mono">OUR CRAFT</p>
+          <h2>From high-altitude harvests to warm stoneware.</h2>
+          <p>
+            Ember &amp; Bloom began as a five-seat tasting bar with a restored 12kg cast-iron roaster. Every bag is
+            roasted in micro-lots on Tuesdays and Fridays, rested for peak aromatics, and dialed in each morning before
+            doors open.
+          </p>
+
+          <div class="craft-pillars">
+            <div class="pillar-tabs" role="tablist" aria-label="Craft pillars">
+              <button class="pillar-btn active" type="button" role="tab" aria-selected="true" data-pillar="sourcing">01.
+                Direct Sourcing</button>
+              <button class="pillar-btn" type="button" role="tab" aria-selected="false" data-pillar="roasting">02. Drum
+                Roasting</button>
+              <button class="pillar-btn" type="button" role="tab" aria-selected="false" data-pillar="bakehouse">03. Dawn
+                Bakehouse</button>
+            </div>
+
+            <div class="pillar-panel" id="pillar-panel" aria-live="polite">
+              <!-- Updated by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="section reserve-section" id="reserve">
+      <div class="container reserve-grid">
+        <div class="reserve-info">
+          <p class="section-kicker mono">SLOW DOWN WITH US</p>
+          <h2>Book a table or weekend cupping seat.</h2>
+          <p>
+            Whether you’re meeting a friend by the sunlit window counter, settling into the garden patio, or joining our
+            Saturday pour-over flight, reserve your spot ahead.
+          </p>
+
+          <ul class="reserve-perks">
+            <li>
+              <strong class="mono">01</strong>
+              <div>
+                <strong>Window &amp; Patio Seating</strong>
+                <span>Quiet sunlit corners with power outlets on weekdays.</span>
+              </div>
+            </li>
+            <li>
+              <strong class="mono">02</strong>
+              <div>
+                <strong>Roastery Tasting Bar</strong>
+                <span>Front-row bar seats for guided V60 &amp; espresso flights.</span>
+              </div>
+            </li>
+            <li>
+              <strong class="mono">03</strong>
+              <div>
+                <strong>Promo Code: FIRSTBREW</strong>
+                <span>Use code <code class="mono">FIRSTBREW</code> in your pickup bag for 10% off.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reserve-card">
+          <form id="reservation-form" novalidate>
+            <h3>Reserve a Table</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="res-name">Full Name</label>
+                <input id="res-name" name="name" type="text" placeholder="Maya Lin" required />
+                <span class="field-error" id="err-name"></span>
+              </div>
+              <div class="field">
+                <label for="res-email">Email</label>
+                <input id="res-email" name="email" type="email" placeholder="maya@example.com" required />
+                <span class="field-error" id="err-email"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="res-phone">Mobile Number (for Confirmation SMS)</label>
+              <div class="phone-input-group">
+                <select id="res-country-code" aria-label="Country calling code"></select>
+                <input id="res-phone" name="phone" type="tel" placeholder="98201 45510" required />
+              </div>
+              <span class="field-error" id="err-phone"></span>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="field">
+                <label for="res-date">Date</label>
+                <input id="res-date" name="date" type="date" required />
+                <span class="field-error" id="err-date"></span>
+              </div>
+              <div class="field">
+                <label for="res-time">Time Slot</label>
+                <select id="res-time" name="time" required>
+                  <option value="08:00 AM">08:00 AM</option>
+                  <option value="10:30 AM">10:30 AM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="03:30 PM">03:30 PM</option>
+                  <option value="05:30 PM">05:30 PM</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="res-guests">Guests</label>
+                <select id="res-guests" name="guests" required>
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests" selected>2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="5+ Group">5+ Group</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="res-seating">Seating Preference</label>
+              <select id="res-seating" name="seating">
+                <option value="Sunlit Window Counter">Sunlit Window Counter</option>
+                <option value="Garden Patio">Garden Patio</option>
+                <option value="Roastery Tasting Bar">Roastery Tasting Bar</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="res-notes">Notes (optional)</label>
+              <input id="res-notes" name="notes" type="text"
+                placeholder="Allergies, stroller space, or tasting flight request" />
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">Confirm Reservation</button>
+          </form>
+
+          <div class="reservation-confirmed" id="reservation-confirmed" hidden>
+            <!-- Populated dynamically when booked -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Visit Us -->
+  <footer class="site-footer" id="visit">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong class="footer-logo">Ember &amp; Bloom</strong>
+        <p>
+          Neighborhood specialty roastery, slow pour-over bar, and morning bakehouse. Crafted daily with seasonal
+          single-origin harvests.
+        </p>
+        <div class="address-box">
+          <span id="shop-address">418 Alderwood Lane, Portland, OR 97205</span>
+          <button type="button" class="copy-btn" id="copy-address-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="footer-hours">
+        <h4 class="mono">OPENING HOURS</h4>
+        <ul>
+          <li><span>Mon – Fri</span><span class="mono">07:00 AM – 08:00 PM</span></li>
+          <li><span>Saturday</span><span class="mono">07:30 AM – 08:00 PM</span></li>
+          <li><span>Sunday</span><span class="mono">08:00 AM – 06:00 PM</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4 class="mono">ROAST DROP DISPATCH</h4>
+        <p>Get notified when new micro-lot single origins drop each Tuesday.</p>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <input type="email" id="newsletter-email" placeholder="you@domain.com"
+            aria-label="Email for roast notifications" required />
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+        <p class="newsletter-msg" id="newsletter-msg" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="current-year">2026</span> Ember &amp; Bloom Coffee Co.</span>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#brew-finder">Brew Finder</a>
+        <a href="#story">Our Story</a>
+        <a href="#reserve">Reserve</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customize Drink Modal -->
+  <div class="modal-backdrop" id="customize-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+      <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close customization dialog">×</button>
+      <div class="modal-header">
+        <span class="mono modal-kicker" id="modal-item-category">ESPRESSO BAR</span>
+        <h3 id="modal-item-title">Item Name</h3>
+        <p id="modal-item-desc">Description</p>
+      </div>
+
+      <form id="customize-form">
+        <div class="modal-section" id="size-group">
+          <span class="mono modal-label">CUP SIZE</span>
+          <div class="option-pills" id="size-options">
+            <label class="radio-pill">
+              <input type="radio" name="size" value="Regular (8oz)" data-delta="0" checked />
+              <span>Regular (8oz)</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="size" value="Large (12oz)" data-delta="0.75" />
+              <span>Large (12oz) +$0.75</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-section" id="milk-group">
+          <span class="mono modal-label">MILK CHOICE</span>
+          <div class="option-pills" id="milk-options">
+            <label class="radio-pill">
+              <input type="radio" name="milk" value="Whole Milk" data-delta="0" checked />
+              <span>Whole Milk</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="milk" value="Barista Oat" data-delta="0.60" />
+              <span>Barista Oat +$0.60</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="milk" value="Almond" data-delta="0.60" />
+              <span>Almond +$0.60</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="milk" value="Black / No Milk" data-delta="0" />
+              <span>Black</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-price">
+            <span class="mono">ITEM TOTAL</span>
+            <strong id="modal-computed-price">$5.00</strong>
+          </div>
+          <button class="btn btn-primary" type="submit">Add to Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your Pickup Order" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="mono drawer-kicker">PICKUP BAG</span>
+        <h3>Your Order</h3>
+      </div>
+      <button class="drawer-close" id="cart-close-btn" type="button" aria-label="Close order bag">×</button>
+    </div>
+
+    <div class="drawer-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <p>Your cup is empty right now.</p>
+        <span>Add a handcrafted espresso, cold brew, or warm pastry from the menu.</span>
+      </div>
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <div class="order-receipt" id="order-receipt" hidden>
+        <!-- Populated on checkout -->
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cart-footer" hidden>
+      <div class="order-details-grid">
+        <div class="pickup-row">
+          <label for="order-customer-name" class="mono">NAME</label>
+          <input type="text" id="order-customer-name" placeholder="Your name" />
+        </div>
+        <div class="pickup-row">
+          <label for="order-phone" class="mono">CALL / SMS</label>
+          <div class="phone-input-compact">
+            <select id="order-country-code" aria-label="Order country calling code"></select>
+            <input type="tel" id="order-phone" placeholder="Phone for ready call" />
+          </div>
+        </div>
+        <div class="pickup-row">
+          <label for="order-type-select" class="mono">TABLE / PICKUP</label>
+          <select id="order-type-select">
+            <option value="Counter Pickup">Counter Pickup</option>
+            <option value="Table 1">Table 1</option>
+            <option value="Table 2">Table 2</option>
+            <option value="Table 3">Table 3</option>
+            <option value="Table 4">Table 4</option>
+            <option value="Table 5">Table 5</option>
+            <option value="Table 6">Table 6</option>
+            <option value="Table 7">Table 7</option>
+            <option value="Table 8">Table 8</option>
+          </select>
+        </div>
+        <div class="pickup-row">
+          <label for="pickup-time" class="mono">TIMING</label>
+          <select id="pickup-time">
+            <option value="ASAP (10–15 min)">ASAP (10–15 min)</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+        <div class="pickup-row">
+          <label for="order-notes" class="mono">KITCHEN NOTE</label>
+          <input type="text" id="order-notes" placeholder="Extra hot, light ice..." />
+        </div>
+      </div>
+
+      <form class="promo-form" id="promo-form">
+        <input type="text" id="promo-input" placeholder="Promo code (try FIRSTBREW)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-secondary">Apply</button>
+      </form>
+      <p class="promo-status" id="promo-status" aria-live="polite"></p>
+
+      <dl class="cart-totals">
+        <div>
+          <dt>Subtotal</dt>
+          <dd id="cart-subtotal">$0.00</dd>
+        </div>
+        <div id="discount-row" hidden>
+          <dt>Discount (10%)</dt>
+          <dd id="cart-discount">-$0.00</dd>
+        </div>
+        <div>
+          <dt>Estimated Tax (8%)</dt>
+          <dd id="cart-tax">$0.00</dd>
+        </div>
+        <div class="total-line">
+          <dt>Total</dt>
+          <dd id="cart-total">$0.00</dd>
+        </div>
+      </dl>
+
+      <button class="btn btn-primary btn-full" id="checkout-btn" type="button">Place Pickup Order</button>
+    </div>
+  </aside>
+
+  <!-- Customer Order Ready / Call Alert Banner -->
+  <div class="call-alert-banner" id="customer-call-banner" role="alert" hidden></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="qr.js"></script>
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
